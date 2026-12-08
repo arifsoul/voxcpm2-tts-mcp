@@ -1,0 +1,32 @@
+# Core VoxCPM2 runtime dependencies
+# Note: On Google Colab, setup_colab.sh installs requirements.txt first, then
+# installs `voxcpm>=2.0.0` with `--no-deps` so Colab's pre-installed CUDA
+# PyTorch/torchaudio/transformers are preserved cleanly on Python 3.13 without
+# pulling heavy/optional WebUI/ASR deps (gradio, wetext, funasr, modelscope, torchcodec).
+einops>=0.7.0
+huggingface-hub>=0.26.0
+transformers>=4.36.2
+safetensors>=0.4.5
+tqdm>=4.66.0
+
+# Audio processing & encoding (48kHz WAV/MP3/OGG/OPUS/FLAC/PCM)
+numpy>=1.26.0
+scipy>=1.13.0
+soundfile>=0.12.1
+librosa>=0.10.2
+
+# Production API server
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-multipart>=0.0.12
+httpx>=0.27.0
+anyio>=4.6.0
+
+# Tunnel & MCP wrapper support
+pyngrok>=7.2.0
+mcp>=1.6.0
+
+# Testing
+pytest>=8.3.0

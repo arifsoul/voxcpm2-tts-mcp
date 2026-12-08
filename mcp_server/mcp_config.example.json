@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "voxcpm2-tts": {
+      "command": "python",
+      "args": [
+        "/ABSOLUTE/PATH/TO/voxcpm2-tts-mcp/mcp_server/server.py"
+      ],
+      "env": {
+        "TTS_BASE_URL": "",
+        "TTS_API_KEY": "",
+        "TTS_OUTPUT_DIR": "./tts_outputs"
+      }
+    }
+  }
+}
