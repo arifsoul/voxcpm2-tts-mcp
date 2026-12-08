@@ -25,6 +25,7 @@ import torch
 from app.config import Settings
 from app.core.audio import adjust_speed, master_speech_audio, stitch_audio_chunks
 from app.core.text_chunker import split_text_chunks
+from app.core.text_normalizer import normalize_text_for_voxcpm2
 from app.core.voice_store import VoiceProfile, VoiceStore
 
 logger = logging.getLogger(__name__)
@@ -403,6 +404,7 @@ class ModelManager:
                         "retry_badcase_max_times": self.settings.default_retry_badcase_max_times,
                         "retry_badcase_ratio_threshold": self.settings.default_retry_badcase_ratio_threshold,
                         "audio_profile": self.settings.default_audio_profile,
+                        "normalize_id_numbers": self.settings.normalize_id_numbers,
                     },
                     "loaded": self.is_loaded,
                 }
@@ -756,8 +758,17 @@ class ModelManager:
                         prompt_text=eff_prompt_text,
                     )
 
+                prefer_id = bool(
+                    profile is not None
+                    and profile.language.strip().lower() in {"id", "indonesian", "ms", "malay"}
+                )
                 for chunk_idx, chunk_text in enumerate(raw_chunks):
-                    formatted_text, clean_ctrl = format_voxcpm2_text(chunk_text, eff_control)
+                    spoken_chunk = normalize_text_for_voxcpm2(
+                        chunk_text,
+                        enable_id_numbers=self.settings.normalize_id_numbers,
+                        prefer_indonesian=prefer_id,
+                    )
+                    formatted_text, clean_ctrl = format_voxcpm2_text(spoken_chunk, eff_control)
                     eff_control = clean_ctrl
 
                     if eff_normalize:

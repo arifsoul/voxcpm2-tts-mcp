@@ -73,6 +73,8 @@ class Settings(BaseSettings):
     default_audio_profile: Literal["warm", "balanced", "raw"] = Field(
         default="warm", alias="TTS_AUDIO_PROFILE"
     )
+    # Automatic Indonesian number/currency/date/time/unit normalization before VoxCPM2 inference
+    normalize_id_numbers: bool = Field(default=True, alias="TTS_NORMALIZE_ID_NUMBERS")
 
     # Tokens & Persistent Model Storage on Google Drive
     hf_token: Optional[str] = Field(default=None, alias="HF_TOKEN")

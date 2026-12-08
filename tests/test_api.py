@@ -300,3 +300,37 @@ def test_warm_audio_mastering_standardizes_frequency_and_loudness() -> None:
     idx_6500 = int(np.argmin(np.abs(freqs - 6500.0)))
     assert (spec_out[idx_40] / spec_out[idx_200]) < (spec_in[idx_40] / spec_in[idx_200]) * 0.35
     assert (spec_out[idx_6500] / spec_out[idx_200]) < (spec_in[idx_6500] / spec_in[idx_200]) * 0.70
+
+
+def test_indonesian_number_normalizer_and_multilingual_safety() -> None:
+    from app.core.text_normalizer import normalize_text_for_voxcpm2
+
+    s1 = normalize_text_for_voxcpm2(
+        "Harga paket ini Rp 150.000 di tahun 2026 dengan diskon 12,5%!"
+    )
+    assert "seratus lima puluh ribu rupiah" in s1
+    assert "dua ribu dua puluh enam" in s1
+    assert "dua belas koma lima persen" in s1
+
+    s2 = normalize_text_for_voxcpm2(
+        "Suhu 36,5°C pukul 08:30 WIB, audio 48kHz, tanggal 17/08/1945, urutan ke-2."
+    )
+    assert "tiga puluh enam koma lima derajat celsius" in s2
+    assert "pukul delapan lewat tiga puluh we i be" in s2
+    assert "empat puluh delapan kilohertz" in s2
+    assert "tujuh belas Agustus seribu sembilan ratus empat puluh lima" in s2
+    assert "ke dua" in s2
+
+    s3 = normalize_text_for_voxcpm2("Hubungi 0812-3456-7890 untuk kode 007 atau Rp 1,5jt.")
+    assert "nol delapan satu dua, tiga empat lima enam, tujuh delapan sembilan nol" in s3
+    assert "nol nol tujuh" in s3
+    assert "satu koma lima juta rupiah" in s3
+
+    # Pure English & CJK must remain untouched
+    en = "Hello everyone, welcome to VoxCPM2 in 2026 with $50 discount!"
+    assert normalize_text_for_voxcpm2(en) == en
+    zh = "你好，2026年价格是150元。"
+    assert normalize_text_for_voxcpm2(zh) == zh
+
+    # Bare number with Indonesian voice profile fallback
+    assert normalize_text_for_voxcpm2("2026", prefer_indonesian=True) == "dua ribu dua puluh enam"

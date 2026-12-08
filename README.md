@@ -11,6 +11,7 @@ Production-ready **VoxCPM2** ([`OpenBMB/VoxCPM`](https://github.com/OpenBMB/VoxC
 | `model_id` | `openbmb/VoxCPM2` | 2B tokenizer-free diffusion autoregressive TTS (MiniCPM-4 backbone) |
 | `sample_rate` | `48000` Hz | Output studio 48kHz asli dari AudioVAE V2 |
 | `audio_profile` | `warm` | Standarisasi frekuensi adem & nyaman didengar (80Hz HPF, +1.8dB @ 200Hz, -2.2dB @ 3.2kHz, -2.8dB @ 6.5kHz, -2.5dB shelf @ 8.5kHz, 13.5kHz LPF, -18.5 dBFS RMS, soft-knee limiter -1.5 dBFS; opsi: `warm`, `balanced`, `raw`) |
+| `normalize_id_numbers` | `True` | Normalisasi otomatis angka, mata uang (`Rp 150.000`, `Rp 1,5jt`, `$19.99`), tanggal (`17/08/2026`), jam (`08:30 WIB`), persen (`12,5%`), suhu (`36,5°C`), nomor HP (`0812-3456-7890`), ordinal (`ke-2`), dan satuan (`48kHz`, `16 GB`) ke pelafalan Bahasa Indonesia alami (teks bahasa Inggris/CJK dibiarkan utuh) |
 | `cfg_value` | `2.0` | Classifier-Free Guidance scale (rekomendasi `1.0–3.0`) |
 | `inference_timesteps` | `10` | Jumlah langkah difusi CFM (rekomendasi `4–30`) |
 | `min_len` / `max_len` | `2` / `4096` | Batas panjang token audio |
